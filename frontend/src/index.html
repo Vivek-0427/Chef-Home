@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChefHome - Book Professional Chefs</title>
+    <link rel="stylesheet" href="styles.css">
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playwrite+DE+SAS:wght@100..400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="page active">
+        <div class="container">
+            <div class="header-section">
+                <div class="logo"><img src="/frontend/src/assets/chef-hat.png" alt=""></div>
+                <h1><i>Chef-Home</i></h1>
+                <p class="subtitle">Professional Chefs at Your Doorstep</p>
+                <p class="location">Currently Serving in Bengaluru</p>
+            </div>
+
+            <div class="user-type-cards">
+                <div class="card" onclick="selectUserType('customer')">
+                    <div class="card-icon">👤</div>
+                    <h2>Customer</h2>
+                    <p><i>Book professional chefs to cook delicious meals at your home</i></p>
+                    <button class="btn btn-primary">Get Started</button>
+                </div>
+
+                <div class="card" onclick="selectUserType('chef')">
+                    <div class="card-icon-chef"><img src="/frontend/src/assets/chef.png" alt=""></div>
+                    <h2>Chef</h2>
+                    <p><i>Join our platform and showcase your culinary skills to customers</i></p>
+                    <button class="btn btn-danger">Join Us</button>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon"><img src="/frontend/src/assets/verified.gif" alt=""></div>
+                    <h3>✔Chefs</h3>
+                    <p><i>All our chefs are professionally verified and experienced</i></p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon"><img src="/frontend/src/assets/clock.gif" alt=""></div>
+                    <h3>Flexible Timings</h3>
+                    <p><i>Book chefs according to your convenient time</i></p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon"><img src="/frontend/src/assets/house.gif" alt=""></div>
+                    <h3>Home Comfort</h3>
+                    <p><i>Enjoy quality food now in the comfort of your home</i></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Page -->
+    <div id="auth-page" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="logo-small">👨‍🍳</div>
+                <h2 id="auth-title">Welcome Back</h2>
+                <p id="auth-subtitle">Customer Login</p>
+
+                <div id="auth-form">
+                    <div id="name-field" class="form-group" style="display: none;">
+                        <label>Full Name</label>
+                        <input type="text" id="name" placeholder="Enter your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email" placeholder="your@email.com">
+                    </div>
+
+                    <div id="phone-field" class="form-group" style="display: none;">
+                        <label>Phone Number</label>
+                        <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX">
+                    </div>
+
+                    <div id="address-field" class="form-group" style="display: none;">
+                        <label>Address/Area</label>
+                        <input type="text" id="address" placeholder="e.g., Koramangala, BTM Layout, etc.">
+                        <small style="color: #666; display: block; margin-top: 5px;">
+                            This helps chefs determine if they can reach you
+                        </small>
+                    </div>
+
+                    <div id="chef-code-field" class="form-group" style="display: none;">
+                        <label>Chef Verification Code</label>
+                        <input type="text" id="chef-code" placeholder="Enter verification code">
+                        <small style="color: #666; display: block; margin-top: 5px;">
+                            Contact admin for verification code
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="password" placeholder="••••••••">
+                    </div>
+
+                    <button class="btn btn-primary btn-full" onclick="handleAuth()">Login</button>
+                </div>
+
+                <div class="auth-toggle">
+                    <button onclick="toggleAuthMode()">Don't have an account? Sign Up</button>
+                </div>
+
+                <div class="back-link">
+                    <button onclick="showPage('landing-page')">← Back to Home</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Browse Chefs Page -->
+    <div id="browse-page" class="page">
+        <nav class="navbar">
+            <div class="nav-content">
+                <div class="nav-brand">
+                    <span class="logo-small">👨‍🍳</span>
+                    <span class="brand-name">ChefHome</span>
+                </div>
+                <div class="nav-links">
+                    <button class="btn-link" onclick="loadCustomerBookings()">My Bookings</button>
+                    <button class="btn-link" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="page-header">
+                <h1>Find Your Perfect Chef</h1>
+                <p>Browse professional chefs available in Bangalore</p>
+            </div>
+
+            <div class="search-section">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Search by cuisine (e.g., Biryani, South Indian, Continental...)" oninput="searchChefs()">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </div>
+
+            <div id="chefs-grid" class="chefs-grid">
+                <!-- Chefs will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Page -->
+    <div id="booking-page" class="page">
+        <nav class="navbar">
+            <div class="nav-content">
+                <div class="nav-brand">
+                    <span class="logo-small">👨‍🍳</span>
+                    <span class="brand-name">ChefHome</span>
+                </div>
+                <button class="btn-link" onclick="showPage('browse-page')">← Back</button>
+            </div>
+        </nav>
+
+        <div class="container-small">
+            <div class="booking-card">
+                <h2>Complete Your Booking</h2>
+
+                <div id="selected-chef-info" class="chef-info">
+                    <!-- Selected chef info will be loaded here -->
+                </div>
+
+                <div class="booking-notice">
+                    <p style="background-color: #fff7ed; padding: 1rem; border-radius: 0.5rem; border-left: 4px solid #ea580c; margin-bottom: 1.5rem;">
+                        <strong>Important:</strong> Please ensure the chef is available at your requested date and time. 
+                        After booking, the chef will review your request and confirm availability before accepting.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="booking-date">
+                </div>
+
+                <div class="form-group">
+                    <label>Time</label>
+                    <select id="booking-time">
+                        <option value="">Select time</option>
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="12:00 PM">12:00 PM</option>
+                        <option value="2:00 PM">2:00 PM</option>
+                        <option value="6:00 PM">6:00 PM</option>
+                        <option value="8:00 PM">8:00 PM</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Cuisine Type</label>
+                    <input type="text" id="booking-cuisine" placeholder="e.g., North Indian, South Indian">
+                </div>
+
+                <div class="form-group">
+                    <label>Number of Guests</label>
+                    <input type="number" id="booking-guests" min="1" placeholder="e.g., 4" max="10">
+                </div>
+
+                <div class="form-group">
+                    <label>Your Location/Area</label>
+                    <input type="text" id="booking-location" placeholder="e.g., Koramangala, BTM Layout, etc.">
+                    <small style="color: #666; display: block; margin-top: 5px;">
+                        Please provide your area/locality so chef can determine if they can reach you
+                    </small>
+                </div>
+
+                <button class="btn btn-primary btn-full" onclick="confirmBooking()">Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Page -->
+    <div id="confirmation-page" class="page">
+        <div class="confirmation-container">
+            <div class="confirmation-card">
+                <div class="success-icon">✓</div>
+                <h2>Booking Request Sent!</h2>
+                <p>Your chef booking request has been sent successfully</p>
+
+                <div class="booking-confirmation-notice">
+                    <p style="background-color: #eff6ff; padding: 1rem; border-radius: 0.5rem; border-left: 4px solid #3b82f6; margin: 1.5rem 0;">
+                        <strong>Next Steps:</strong> The chef will review your booking request and confirm their availability. 
+                        You'll receive a notification once they accept or decline your request.
+                    </p>
+                </div>
+
+                <div id="booking-details" class="booking-details">
+                    <!-- Booking details will be loaded here -->
+                </div>
+
+                <button class="btn btn-primary btn-full" onclick="showPage('browse-page')">Browse More Chefs</button>
+                <button class="btn btn-secondary btn-full" onclick="logout(); showPage('landing-page')">Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chef Dashboard -->
+    <div id="chef-dashboard" class="page">
+        <nav class="navbar navbar-chef">
+            <div class="nav-content">
+                <div class="nav-brand">
+                    <span class="logo-small">👨‍🍳</span>
+                    <span class="brand-name">Chef Dashboard</span>
+                </div>
+                <button class="btn-link" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="page-header">
+                <h1>Welcome, Chef!</h1>
+                <p>Manage your profile and bookings</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Total Bookings</span>
+                        <span class="stat-icon">📅</span>
+                    </div>
+                    <div class="stat-value" id="total-bookings">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>This Month</span>
+                        <span class="stat-icon">⏰</span>
+                    </div>
+                    <div class="stat-value" id="month-bookings">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Rating</span>
+                        <span class="stat-icon">⭐</span>
+                    </div>
+                    <div class="stat-value" id="chef-rating">0</div>
+                </div>
+            </div>
+
+            <div class="bookings-section">
+                <h2>Upcoming Bookings</h2>
+                <div id="chef-bookings" class="bookings-list">
+                    <!-- Bookings will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Bookings Page -->
+    <div id="customer-bookings-page" class="page">
+        <nav class="navbar">
+            <div class="nav-content">
+                <div class="nav-brand">
+                    <span class="logo-small">👨‍🍳</span>
+                    <span class="brand-name">My Bookings</span>
+                </div>
+                <div class="nav-links">
+                    <button class="btn-link" onclick="showPage('browse-page')">Browse Chefs</button>
+                    <button class="btn-link" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="page-header">
+                <h1>My Bookings</h1>
+                <p>View and manage your chef bookings</p>
+            </div>
+
+            <div id="customer-bookings-list" class="bookings-list">
+                <!-- Bookings will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+    // Set minimum date to today for booking date input
+    document.addEventListener('DOMContentLoaded', function() {
+        const today = new Date().toISOString().split('T')[0];
+        const bookingDateInput = document.getElementById('booking-date');
+        if (bookingDateInput) {
+            bookingDateInput.setAttribute('min', today);
+        }
+    });
+    </script>
+</body>
+</html>
